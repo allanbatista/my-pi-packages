@@ -1,0 +1,5 @@
+interface:
+  display_name: "Isolated Worktree"
+  short_description: "Isola worktrees, bancos SQLite e portas"
+  default_prompt: "Use $my-feature-workflow:worktree para inspecionar ou executar somente a operação solicitada em um worktree isolado."
+

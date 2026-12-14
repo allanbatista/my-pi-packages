@@ -1,121 +1,111 @@
 # my-pi-packages
 
-Pacote do Pi com o workflow de features (`batista-*`): autoria (spec → ux ∥ arch → plan → validation), execução com workers e validadores independentes, memória técnica de entidades, entrega ponta a ponta (commit → deploy), incidentes em produção via `/skill:batista-incident` (CloudWatch → investigação → correção → deploy → monitoramento), busca web via OpenRouter e mensagens Discord.
+Pacote do Pi com o porte completo do plugin `my-feature-workflow` (Codex/Claude Code): 18 skills em português, selecionadas pelo agente conforme a tarefa, com planejamento proporcional (`compact`/`full`), revisão documental e de código via JEV, execução direta ou delegada com aceite independente, incidentes, worktrees isolados, RFCs em Google Docs e entrega até deploy.
+
+As skills preservam o conteúdo e o contrato do plugin de origem. No Pi, cada skill é invocada como `/skill:<nome>`; no Codex, pela invocação original `$my-feature-workflow:<nome>`. Os metadados de plugin (`.codex-plugin/` e `.claude-plugin/`) e os arquivos `agents/openai.yaml` de cada skill também foram portados. O contrato de runtime compartilhado fica em `references/RUNTIME.md` e o template do perfil compacto em `references/COMPACT_PLAN.md`.
 
 ## Instalação
 
-```bash
-# Instalar no projeto (caminho absoluto ou relativo ao settings)
-pi install /home/allanbatista/Workspaces/allanbatista/my-pi-packages
+Use `scripts/install.sh` para instalar/reconciliar, atualizar, listar ou remover o pacote local no Pi. Por padrão o escopo é o usuário (`~/.pi/agent/settings.json`); com `--local` o script grava no projeto atual (`.pi/settings.json`, com `--approve`).
 
-# Experimentar sem instalar
-pi -e /home/allanbatista/Workspaces/allanbatista/my-pi-packages
+```bash
+# Instalar/reconciliar no usuário
+./scripts/install.sh
+
+# Instalar/reconciliar no projeto atual
+./scripts/install.sh --local
+
+# Atualizar/reconciliar o pacote local
+./scripts/install.sh update
+./scripts/install.sh update --local
+
+# Listar pacotes configurados
+./scripts/install.sh status
+
+# Remover do escopo escolhido
+./scripts/install.sh remove
+./scripts/install.sh remove --local
+
+# Experimentar sem instalar (aceita args extras após --)
+./scripts/install.sh try -- -p "Liste as skills disponíveis"
 ```
+
+Equivalentes manuais do CLI Pi:
+
+```bash
+pi install /home/allan.batista/Workspaces/allanbatista/my-pi-packages
+pi -e /home/allan.batista/Workspaces/allanbatista/my-pi-packages
+```
+
+Como o pacote é um source local, `update` apenas reconcilia a declaração nas configurações do Pi; o conteúdo é lido direto do disco. Depois de alterar arquivos do pacote, rode `/reload` na sessão Pi aberta ou reinicie o Pi. O script não executa `git pull`.
 
 ## Dependências
 
-### Extensões do Pi (runtime)
-
-| Extensão | Obrigatória | Uso |
-|---|---|---|
-| [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents) | Sim | Extensão que dá agents autônomos ao Pi. Fornece as tools `Agent` (spawn), `get_subagent_result` (aguardar/ler resultado de background) e `steer_subagent` (redirecionar em execução), o comando `/agents` (menu de gestão) e o mecanismo de **custom agents** (`.pi/agents/`, `.agents/agents/`, `~/.pi/agent/agents/`) usado por todos os managers (`batista-loop`, `batista-manifest`, `batista-execute`) e pelo `batista-ship-pr-to-deploy`. Instale com `pi install npm:@tintinweb/pi-subagents`. Sintaxe e capacidades completas: `references/PI_ADAPTATION.md`. |
-
-> Nota: existe um pacote npm distinto e não escopado chamado `pi-subagents`; o workflow deste pacote usa exclusivamente `@tintinweb/pi-subagents`. Sem a extensão, os managers gravam `Status: blocked` e instruem a instalação — nunca simulam guardian/worker/validador inline (ver `references/PI_ADAPTATION.md`).
-
-### Papéis do workflow (custom agents)
-
-Os papéis usados pelos managers são custom agents definidos em `agents/` deste pacote. A extensão não lê `pi.subagents.agents` de packages nesta versão — **instale os papéis copiando para o runtime**:
-
-```bash
-mkdir -p ~/.pi/agent/agents
-cp agents/*.md ~/.pi/agent/agents/
-# ou por projeto: cp agents/*.md <projeto>/.pi/agents/
-```
-
-| Papel | `subagent_type` | Tools | Modelo (frontmatter) |
-|---|---|---|---|
-| `delegate` | autor de spec/ux/arch/plan/validation | read, bash, edit, write, grep, find, ls | herda a sessão |
-| `worker` | implementação | read, bash, edit, write, grep, find, ls | sem pin; default `openai-codex/gpt-5.6-luna`, thinking `low` |
-| `workflow-validator` | validação de execução | read, grep, find, ls (read-only) | sem pin; default `openai-codex/gpt-5.6-luna`, thinking `high` |
-| `artifact-guardian` | guardian de artefato/outcome | read, grep, find, ls (read-only) | herda a sessão |
+O pacote não declara agentes, extensões nem settings próprios do Pi: expõe apenas `skills/`. O conteúdo portado segue o contrato de colaboração de `references/RUNTIME.md` (Codex e Claude Code) e pode ser usado diretamente no Pi pelas skills; para trabalho delegado, use o runtime de subagentes disponível na sessão.
 
 ### Ferramentas de sistema
 
 | Ferramenta | Uso |
 |---|---|
-| CLI Pi | runtime do pacote (skills, agents, extensões) |
-| `gh` (GitHub CLI) | `batista-ship-pr-to-deploy`: PR, code review, CI, merge, tags e release notes |
-| `python3` + `rtk` | scripts auxiliares das skills (`discord_message.py`, `websearch.py`) via `rtk proxy` |
+| CLI Pi | execução das skills e descoberta via `/skill:<nome>` |
+| `python3` | scripts das skills (`skills/jev/scripts/*.py`, `skills/worktree/scripts/*.py`) |
+| `node` + SDK TypeScript | extração AST de código TypeScript em `skills/jev/scripts/review_code_ts.cjs` (`--typescript-module` ou instalado no repositório avaliado) |
+| `git`, `mkworktree` e `rmworktree` | operações de worktree isolado em `skills/worktree/scripts/wt.sh` (os helpers ficam no `PATH` ou em `~/Apps/bin`) |
+| `gh` (GitHub CLI) | PR, revisão, CI, merge, tags e GitHub Release em `ship-pr-to-deploy` |
+| Conectores Google Drive e Google Docs | criação, cópia, edição e exportação de RFCs em `rfc` |
 
-### Variáveis de ambiente (segredos)
+### Variáveis de ambiente
 
-| Variável | Skill |
+| Variável | Uso |
 |---|---|
-| `OPENROUTER_API_KEY` | `batista-websearch` (OpenRouter Web Search Plugin) |
-| `DISCORD_APP_MY_MY_DEV_BOT_TOKEN_BOT` | `batista-discord-webhook-messages` |
-| `DISCORD_APP_MY_MY_DEV_BOT_APP_ID` | `batista-discord-webhook-messages` |
-| `DISCORD_APP_MY_MY_DEV_BOT_PUBBLIC_KEY` | `batista-discord-webhook-messages` |
-| `DISCORD_APP_MY_MY_DEV_BOT_WEBHOOK_TOKEN` | `batista-discord-webhook-messages` |
+| `OPENROUTER_API_KEY` | skill `jev`: requisições ao endpoint de decisões do TypeSafe JEV via OpenRouter |
+| `JEV_TYPESCRIPT_MODULE` | caminho opcional do SDK TypeScript para os testes de `review_code_ts.cjs` |
 
 ### Desenvolvimento
 
-- `node`/`npm`: testes (`npm test`, `npm run test:pi`, `npm run test:e2e`).
+- `node`/`npm`: testes do pacote (`npm test`, `npm run test:pi`).
 - `npx skills-ref`: validação de cada skill, executada por `scripts/validate.sh`.
 
 ## Extensões
 
-- `extensions/`: diretório convencional de extensões do Pi (carrega arquivos `.ts`/`.js`).
-- `extensions/prompt-cache-isolation.js`: adiciona `prompt_cache_key` por sessão ao body de requests `openai-completions` dos providers configurados. Não há provider implícito; configure-os em `promptCacheIsolation.providers`.
-- `extensions/agent-metadata.js`: adiciona `_agent_metadata` a cada payload de provider, compatível com Pi e OMP. Cada item tem `{key, value}` e inclui sessão, sessão pai (se subagent), papel do agente (`main` ou `sub`), título/nome da sessão, agente, versão, sistema operacional, hostname, timezone, request e modelo.
-
-Instale o pacote para que Pi/OMP carreguem as extensions declaradas em `pi.extensions` e `omp.extensions`:
-
-```bash
-pi install /home/allanbatista/Workspaces/allanbatista/my-pi-packages
-```
-
-Configure os providers no projeto em `.pi/settings.json` (Pi) ou `.omp/settings.json` (OMP), ou globalmente em `~/.pi/agent/settings.json` e `~/.omp/agent/settings.json`:
-
-```json
-{
-  "promptCacheIsolation": {
-    "providers": ["batista", "antigravity"]
-  }
-}
-```
-
-Use `"enabled": false` para desativar no settings de maior prioridade. A precedência é projeto Pi → projeto OMP → global Pi → global OMP → `PI_PROMPT_CACHE_ISOLATION_PROVIDERS`.
-
-Para um teste isolado, use `pi --extension` ou `omp --extension` com o arquivo da extension.
-
-A chave é baseada no `sessionId` do Pi, portanto cada subagent recebe uma chave própria desde o primeiro request e a conserva nos turnos seguintes. Cada request elegível também registra `provider`, `sessionId`, `promptCacheKey` e `applied` no log do OMP (`~/.omp/logs/omp.*.log`). A extension altera somente `body.prompt_cache_key`; ela não adiciona headers HTTP como `x-session-id`. O workflow continua dependendo da extensão externa `@tintinweb/pi-subagents` (tools `Agent`/`get_subagent_result`/`steer_subagent`, comando `/agents`) e dos papéis custom deste pacote em `agents/` (instalados em `~/.pi/agent/agents/` ou `.pi/agents/`). Settings operacionais da extensão: `examples/subagents.json` para `~/.pi/agent/subagents.json` (global) ou `.pi/subagents.json` (projeto).
+Nenhuma. O pacote não declara `pi.extensions` nem `omp.extensions`; os antigos agentes, extensões e playbooks específicos do Pi foram removidos para manter o padrão do plugin portado.
 
 ## Skills
 
-| Skill | Invocação | Uso |
+| Skill | Invocação no Pi | Uso |
 |---|---|---|
-| batista-loop | `/skill:batista-loop` | Objetivo ponta a ponta, autopilot, decomposição, worktrees |
-| batista-manifest | `/skill:batista-manifest` | Workflow completo (spec → ux ∥ arch → plan) |
-| batista-spec | `/skill:batista-spec` | Especificação de produto, DoD, clarificações |
-| batista-ux | `/skill:batista-ux` | Usabilidade e fluxos (quando há frontend) |
-| batista-arch | `/skill:batista-arch` | Arquitetura e contratos (quando há backend) |
-| batista-plan | `/skill:batista-plan` | Plano técnico, Impact Map, paralelismo |
-| batista-validation | `/skill:batista-validation` | Plano de validação e progresso (`validation.md`) — formula o Validation Plan antes de validar |
-| batista-execute | `/skill:batista-execute` | Coordenação de workers e validação |
-| batista-memory | `/skill:batista-memory` | Memória técnica de entidades/componentes em `memory/<dominio>/` |
-| batista-ship-pr-to-deploy | `/skill:batista-ship-pr-to-deploy` | Entrega ponta a ponta: commit → PR → CR → CI → merge → tag → deploy → release note |
-| batista-discord-webhook-messages | `/skill:batista-discord-webhook-messages` | Mensagens Discord por sessão via bot (`scripts/discord_message.py`) |
-| batista-websearch | `/skill:batista-websearch` | Busca web com respostas fundamentadas via OpenRouter Web Search Plugin (`scripts/websearch.py`) |
-| batista-worktree | `/skill:batista-worktree` | Orquestração de Git worktrees isolados com SQLite (`scripts/wt.sh`) |
-| batista-incident | `/skill:batista-incident` | Incidente em produção — CloudWatch, investigação, correção, deploy, monitoramento |
+| `arch` | `/skill:arch` | Decisões estruturais de arquitetura, contratos, persistência e integração |
+| `compact-instructions` | `/skill:compact-instructions` | Compacta instruções de contexto preservando efeito e regras |
+| `execute` | `/skill:execute` | Investiga, coordena e executa mudanças em modo direct ou delegated |
+| `incident` | `/skill:incident` | Manager de incidente: descoberta, investigação, correção, deploy e monitoramento |
+| `jev` | `/skill:jev` | Decisões tipadas, probabilidades, revisão documental e review semântico com AST |
+| `manager` | `/skill:manager` | Orquestra subagentes da delegação ao aceite integrado |
+| `manager-repetitive-work` | `/skill:manager-repetitive-work` | Cria/evolui a skill do projeto a partir de falhas e métodos comprovados |
+| `manifest` | `/skill:manifest` | Orquestra o planejamento compacto ou completo conforme o risco |
+| `meeting-minutes` | `/skill:meeting-minutes` | Redige atas em Markdown com resumo, decisões e To Do |
+| `organize-agents` | `/skill:organize-agents` | Reorganiza `AGENTS.md` em guias e skills do projeto |
+| `plan` | `/skill:plan` | Cria plano compacto ou `plan.md` + `validation.md` juntos no full |
+| `rfc` | `/skill:rfc` | Cria RFCs curtas como Google Docs no Drive, com revisão independente |
+| `ship-pr-to-deploy` | `/skill:ship-pr-to-deploy` | Entrega o PR até deploy e GitHub Release com revisão paralela |
+| `spec` | `/skill:spec` | Cria/revisa `spec.md` e registra a instrução literal em `user-instructions.md` |
+| `stakeholder-doc` | `/skill:stakeholder-doc` | Gera DOCX de uma página para alinhamento com stakeholders |
+| `ux` | `/skill:ux` | Decisões materiais de fluxo, estados, interação e acessibilidade |
+| `validation` | `/skill:validation` | Planeja, executa ou audita validações com aceite independente por lote |
+| `worktree` | `/skill:worktree` | Inspeciona ou executa operações em Git worktrees isolados |
+
+## Estrutura
+
+- `skills/{skill}/SKILL.md`: instruções da skill, com `agents/openai.yaml` e scripts/referências próprios quando existirem.
+- `references/RUNTIME.md`: contrato de runtime, perfis, delegação, checkpoints, retomada e evidências.
+- `references/COMPACT_PLAN.md`: template e regras do perfil compacto.
+- `.codex-plugin/plugin.json` e `.claude-plugin/plugin.json`: manifestos do plugin portado.
+- `scripts/validate.sh`: validação de estrutura, frontmatter, referências e `skills-ref`.
+- `test/`: testes de estrutura, scripts JEV/worktree e descoberta das skills no Pi.
 
 ## Validação
 
-O pipeline valida cada feature com evidências via subagents (`worker` produz evidência, `workflow-validator` confere item a item), com o plano formulado **antes** de validar. A skill `batista-validation` (`/skill:batista-validation`) cria `validation.md` na feature, lado a lado com `spec.md`/`plan.md`, com o `Validation Plan` (itens `V#`, método/evidência esperada) e o `Validation Progress` (status pass/fail/pending + evidência por item, conferido pelo `workflow-validator`).
-
 ```bash
-./scripts/validate.sh   # estrutura, skills-ref, resíduos Codex
-npm test                # estrutura + invocação Pi (modelo confiável)
-npm run test:pi         # canários de invocação real via /skill:*
-npm run test:e2e        # E2E real do loop (lento)
+./scripts/validate.sh   # estrutura, frontmatter, referências e skills-ref
+npm test                # testes de estrutura, scripts e descoberta via RPC do Pi
+npm run test:pi         # exige CLI pi e confirma a descoberta das 18 skills
 ```

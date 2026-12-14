@@ -1,2 +1,6 @@
 .features/
 .serena/
+.tmp/
+.env.worktree
+__pycache__/
+*.pyc

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compactar instruções de contexto"
+  short_description: "Reduz instruções para agentes e preserva suas regras"
+  default_prompt: "Use $my-feature-workflow:compact-instructions para compactar o AGENTS.md deste projeto."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Execute"
+  short_description: "Coordena execução direta ou delegada com aceite independente"
+  default_prompt: "Use $my-feature-workflow:execute para investigar e executar esta mudança no modo adequado, com validação independente."

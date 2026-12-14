@@ -1,0 +1,4 @@
+interface:
+  display_name: "RFC"
+  short_description: "Cria RFCs enxutas como Google Docs no Drive"
+  default_prompt: "Use $my-feature-workflow:rfc para escrever esta RFC como Google Doc a partir do template, em RFCs/AAAA/MM no Drive, com até 4 páginas e sem detalhes de implementação."

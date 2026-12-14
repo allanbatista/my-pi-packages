@@ -1,29 +1,15 @@
 {
   "name": "my-pi-packages",
   "version": "0.1.0",
-  "description": "Feature workflow skills (batista-loop, batista-manifest, batista-spec, batista-ux, batista-arch, batista-plan, batista-validation, batista-execute, batista-incident), memory playbook, ship PR to deploy, web search via OpenRouter, mensagens Discord, JEV via OpenRouter e worktree com SQLite para Pi.",
+  "description": "Porte do plugin my-feature-workflow (Codex/Claude Code) como pi package: planejamento proporcional, revisão documental via JEV, execução direta ou delegada, validação independente, incidentes, worktrees e entrega até deploy.",
   "private": true,
   "keywords": ["pi-package"],
   "pi": {
-    "skills": ["./skills"],
-    "subagents": {
-      "agents": ["./agents"]
-    },
-    "extensions": [
-      "./extensions/prompt-cache-isolation.js",
-      "./extensions/agent-metadata.js"
-    ]
-  },
-  "omp": {
-    "extensions": [
-      "./extensions/prompt-cache-isolation.js",
-      "./extensions/agent-metadata.js"
-    ]
+    "skills": ["./skills"]
   },
   "scripts": {
-    "test": "node --test test/jev-workflow.test.js test/package-structure.test.js test/agent-metadata.test.mjs test/pi-invocation.test.js test/prompt-cache-isolation.test.mjs test/wt-script.test.js",
+    "test": "node --test test/install-script.test.js test/jev-workflow.test.js test/package-structure.test.js test/pi-invocation.test.js test/wt-script.test.js",
     "validate": "./scripts/validate.sh",
-    "test:pi": "PI_REQUIRE_CLI=1 PI_RUN_LIVE_CANARIES=1 node --test test/pi-invocation.test.js",
-    "test:e2e": "PI_REQUIRE_CLI=1 PI_RUN_LIVE_CANARIES=1 PI_RUN_LOOP_E2E=1 node --test --test-name-pattern='continues from execute pending|resumes after completed|recovers from a rejected root outcome' test/pi-invocation.test.js"
+    "test:pi": "PI_REQUIRE_CLI=1 node --test test/pi-invocation.test.js"
   }
 }

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Manager"
+  short_description: "Coordene subagentes até o aceite da entrega integrada"

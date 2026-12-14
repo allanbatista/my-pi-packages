@@ -1,0 +1,4 @@
+interface:
+  display_name: "Alinhamento com stakeholders"
+  short_description: "Gera DOCX de uma página para alinhar funcionalidades"
+  default_prompt: "Use $my-feature-workflow:stakeholder-doc para criar um DOCX de uma página explicando esta funcionalidade de forma simples e clara para compartilhar com stakeholders, com imagens ou diagramas somente se ajudarem."

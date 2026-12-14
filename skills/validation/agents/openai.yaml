@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Validation"
+  short_description: "Planeja, executa ou audita validações por lote"
+  default_prompt: "Use $my-feature-workflow:validation para planejar, auditar ou executar a validação conforme o pedido, incluindo a prova E2E dos usos previstos em uma implementação já autorizada."

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Production Incident"
+  short_description: "Investiga, corrige e monitora incidentes de produção"
+  default_prompt: "Use $my-feature-workflow:incident para investigar e coordenar somente as etapas de correção, entrega e monitoramento autorizadas."
+

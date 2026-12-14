@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "questions": {
+    "multiple_responsibilities": {
+      "type": "noul",
+      "instructions": "Este bloco reúne responsabilidades que deveriam evoluir separadamente?"
+    },
+    "extract_step": {
+      "type": "noul",
+      "instructions": "Extrair uma etapa em função própria tornaria o fluxo principal mais claro?"
+    },
+    "fragmented_operation": {
+      "type": "noul",
+      "instructions": "A divisão atual em funções fragmenta uma operação que seria mais clara reunida?"
+    },
+    "mixed_abstraction_levels": {
+      "type": "noul",
+      "instructions": "A leitura exige alternar desnecessariamente entre o objetivo da operação e detalhes de implementação?"
+    },
+    "imprecise_names": {
+      "type": "noul",
+      "instructions": "Os nomes representam de forma imprecisa os conceitos que o bloco manipula?"
+    },
+    "obscured_business_condition": {
+      "type": "noul",
+      "instructions": "A estrutura das condicionais esconde a regra de negócio?"
+    },
+    "duplicated_domain_rule": {
+      "type": "noul",
+      "instructions": "A mesma regra está expressa de formas diferentes em lugares que deveriam evoluir juntos?"
+    },
+    "coupled_independent_rules": {
+      "type": "noul",
+      "instructions": "Uma abstração reúne regras parecidas que precisam evoluir independentemente?"
+    },
+    "unnecessary_generality": {
+      "type": "noul",
+      "instructions": "Há alguma parte que possa ser removida ou simplificada preservando o contrato, a segurança e a clareza?"
+    },
+    "misplaced_logic": {
+      "type": "noul",
+      "instructions": "Há lógica neste bloco que deveria pertencer a outro componente existente?"
+    },
+    "caller_knows_internals": {
+      "type": "noul",
+      "instructions": "A interface obriga o chamador a conhecer detalhes internos que deveriam estar encapsulados?"
+    },
+    "hidden_mutable_dependencies": {
+      "type": "noul",
+      "instructions": "Há dependências entre etapas escondidas em estado mutável?"
+    },
+    "mixed_business_and_effects": {
+      "type": "noul",
+      "instructions": "Separar decisões de negócio dos efeitos externos tornaria essas decisões mais claras?"
+    },
+    "misleading_failure_result": {
+      "type": "noul",
+      "instructions": "O resultado entregue ao consumidor pode comunicar uma causa diferente da real ou indicar sucesso indevido?"
+    },
+    "assertion_requires_internals": {
+      "type": "noul",
+      "instructions": "Alguma asserção exige um detalhe de implementação que o contrato permite variar?"
+    },
+    "weak_behavior_assertion": {
+      "type": "noul",
+      "instructions": "O teste pode passar mesmo com o comportamento relevante incorreto?"
+    },
+    "mock_replaces_subject": {
+      "type": "noul",
+      "instructions": "Os mocks substituem o próprio comportamento que o teste pretende verificar?"
+    },
+    "expected_mirrors_implementation": {
+      "type": "noul",
+      "instructions": "O resultado esperado repete a implementação em vez de expressar a regra do contrato?"
+    },
+    "wrong_error_satisfies_assertion": {
+      "type": "noul",
+      "instructions": "Uma falha diferente da esperada pode satisfazer a asserção de erro?"
+    },
+    "independent_test_behaviors": {
+      "type": "noul",
+      "instructions": "O teste reúne comportamentos independentes que deveriam ser verificados separadamente?"
+    },
+    "hidden_test_data": {
+      "type": "noul",
+      "instructions": "A preparação esconde os dados que explicam o resultado esperado?"
+    },
+    "test_order_dependency": {
+      "type": "noul",
+      "instructions": "A independência do teste depende da ordem de execução dos demais?"
+    },
+    "misleading_test_name": {
+      "type": "noul",
+      "instructions": "O nome anuncia um comportamento que as asserções não comprovam?"
+    }
+  },
+  "groups": {
+    "code": [
+      "multiple_responsibilities",
+      "extract_step",
+      "fragmented_operation",
+      "mixed_abstraction_levels",
+      "imprecise_names",
+      "obscured_business_condition",
+      "duplicated_domain_rule",
+      "coupled_independent_rules",
+      "unnecessary_generality",
+      "misplaced_logic",
+      "caller_knows_internals",
+      "hidden_mutable_dependencies",
+      "mixed_business_and_effects",
+      "misleading_failure_result"
+    ],
+    "test": [
+      "assertion_requires_internals",
+      "weak_behavior_assertion",
+      "mock_replaces_subject",
+      "expected_mirrors_implementation",
+      "wrong_error_satisfies_assertion",
+      "independent_test_behaviors",
+      "hidden_test_data",
+      "test_order_dependency",
+      "misleading_test_name"
+    ],
+    "contract": [
+      "multiple_responsibilities",
+      "imprecise_names",
+      "coupled_independent_rules",
+      "unnecessary_generality"
+    ]
+  }
+}

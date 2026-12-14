@@ -1,0 +1,18 @@
+{
+  "name": "my-feature-workflow",
+  "version": "0.1.0+codex.20261213004326221085",
+  "description": "Skills de planejamento, execução, validação, incidentes e entrega, selecionadas pelo agente conforme a tarefa, com revisão documental JEV.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "My Feature Workflow",
+    "shortDescription": "Garante objetivos via autoria, validacao, execucao e entrega.",
+    "longDescription": "My Feature Workflow permite escolher as skills necessárias, com planejamento proporcional, autoria conjunta de plano e roteiro, revisão documental via JEV, execução direta ou delegada e aceite independente. Entrega até deploy quando autorizada.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Selecione as skills do My Feature Workflow necessárias para cumprir este objetivo, conforme o estado atual, a autorização e as evidências de validação."
+  }
+}

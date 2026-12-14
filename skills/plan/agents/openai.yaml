@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Plan"
+  short_description: "Planeja tarefas e validação na mesma autoria"
+  default_prompt: "Use $my-feature-workflow:plan para criar o plano proporcional e seu roteiro de validação, sem executar a implementação."

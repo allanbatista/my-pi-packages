@@ -1,0 +1,8 @@
+{
+  "name": "my-feature-workflow",
+  "description": "Skills de planejamento, execução, validação, incidentes e entrega, selecionadas pelo agente conforme a tarefa, com revisão documental JEV.",
+  "author": {
+    "name": "Local developer"
+  },
+  "version": "0.1.0+claude.20261213004326221085"
+}

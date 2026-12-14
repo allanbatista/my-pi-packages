@@ -1,0 +1,4 @@
+interface:
+  display_name: "JEV via OpenRouter"
+  short_description: "Julgamentos tipados e revisão de código com AST"
+  default_prompt: "Use $my-feature-workflow:jev para avaliar as evidências com perguntas tipadas e interpretar as probabilidades antes de decidir."

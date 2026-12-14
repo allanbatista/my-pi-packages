@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship PR to Deploy"
+  short_description: "Entrega com revisão, CI, squash, deploy e release profissional"
+  default_prompt: "Use $my-feature-workflow:ship-pr-to-deploy para entregar a mudança com squash, deploy e GitHub Release, com descrições profissionais no commit e na release."

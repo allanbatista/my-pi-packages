@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Spec"
+  short_description: "Cria especificações de produto"
+  default_prompt: "Use $my-feature-workflow:spec para criar ou atualizar a especificação de produto."

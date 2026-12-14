@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organizar o AGENTS.md"
+  short_description: "Separa instruções em guias e skills do projeto"
+  default_prompt: "Use $my-feature-workflow:organize-agents para deixar o AGENTS.md enxuto e encaminhar cada tarefa ao guia ou à skill do projeto."
